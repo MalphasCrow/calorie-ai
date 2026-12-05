@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="Calorie AI — дневник питания и подсчёт калорий">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Calorie AI</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="logo">✦</div><div><div class="brand-name">Calorie AI</div><div class="brand-sub">Твой дневник питания</div></div></div>
+      <button class="icon-btn" id="installBtn" hidden aria-label="Установить приложение">↓</button>
+    </header>
+
+    <main>
+      <section class="page active" id="homePage">
+        <div class="greeting"><div><p class="eyebrow" id="todayLabel">СЕГОДНЯ</p><h1>Привет! 👋</h1><p class="muted">Следи за питанием без лишних сложностей.</p></div><div class="date-pill" id="datePill"></div></div>
+        <div class="card calorie-card">
+          <div class="card-head"><div><p class="eyebrow light">ТВОЯ ЦЕЛЬ</p><div class="big-number"><span id="homeCalories">0</span><small>ккал</small></div></div><div class="goal-ring" id="goalRing"><div><b id="goalPercent">0%</b><small>цели</small></div></div></div>
+          <div class="progress"><span id="calorieProgress"></span></div>
+          <div class="between small light-text"><span>Съедено: <b id="eatenLabel">0 ккал</b></span><span>Цель: <b id="goalLabel">2000 ккал</b></span></div>
+          <div class="macro-grid">
+            <div><span class="macro-dot protein"></span><b id="homeProtein">0 г</b><small>Белки</small></div>
+            <div><span class="macro-dot fats"></span><b id="homeFat">0 г</b><small>Жиры</small></div>
+            <div><span class="macro-dot carbs"></span><b id="homeCarbs">0 г</b><small>Углеводы</small></div>
+          </div>
+        </div>
+        <div class="section-title"><h2>Добавить еду</h2><span class="muted small">Выбери способ</span></div>
+        <div class="action-grid">
+          <button class="action-card" id="photoAction"><span class="action-icon purple">▧</span><b>Фото еды</b><small>Загрузить снимок</small></button>
+          <button class="action-card" id="manualAction"><span class="action-icon orange">＋</span><b>Вручную</b><small>Ввести продукты</small></button>
+          <button class="action-card" id="searchAction"><span class="action-icon green">⌕</span><b>Найти продукт</b><small>База Open Food Facts</small></button>
+        </div>
+        <div class="section-title"><h2>Сегодня в дневнике</h2><button class="text-btn" data-page="diaryPage">Весь дневник →</button></div>
+        <div id="homeMeals" class="meal-list"></div>
+      </section>
+
+      <section class="page" id="diaryPage">
+        <div class="page-heading"><p class="eyebrow">ТВОЁ ПИТАНИЕ</p><h1>Дневник</h1><p class="muted">Записи сохраняются на этом устройстве.</p></div>
+        <div class="card date-card"><label for="diaryDate">Дата</label><input type="date" id="diaryDate"></div>
+        <div class="day-summary"><div><b id="diaryTotal">0</b><small>ккал за день</small></div><div><b id="diaryP">0 г</b><small>Белки</small></div><div><b id="diaryF">0 г</b><small>Жиры</small></div><div><b id="diaryC">0 г</b><small>Углеводы</small></div></div>
+        <div id="diaryGroups"></div>
+        <button class="primary-btn full" id="diaryAdd">＋ Добавить продукт</button>
+      </section>
+
+      <section class="page" id="statsPage">
+        <div class="page-heading"><p class="eyebrow">АНАЛИТИКА</p><h1>Статистика</h1><p class="muted">Твой прогресс за последние 7 дней.</p></div>
+        <div class="card stats-card"><div class="between"><h3>Калории по дням</h3><span class="muted small">7 дней</span></div><div class="bars" id="weekBars"></div><div class="legend"><span>Среднее: <b id="weekAverage">0 ккал</b></span><span>Цель: <b id="statsGoal">2000 ккал</b></span></div></div>
+        <div class="stats-tiles"><div class="card"><small>Записей всего</small><b id="entriesCount">0</b></div><div class="card"><small>Дней с записями</small><b id="daysCount">0</b></div></div>
+        <div class="card tip-card"><b>💡 Маленький совет</b><p>Регулярно записывай приёмы пищи — так проще замечать привычки и двигаться к своей цели.</p></div>
+      </section>
+
+      <section class="page" id="profilePage">
+        <div class="page-heading"><p class="eyebrow">НАСТРОЙКИ</p><h1>Профиль</h1><p class="muted">Настрой дневную цель калорий.</p></div>
+        <div class="card form-card"><label for="goalInput">Дневная цель, ккал</label><input id="goalInput" type="number" min="500" max="10000" step="50" value="2000"><button class="primary-btn full" id="saveGoal">Сохранить цель</button></div>
+        <div class="card form-card"><h3>Данные приложения</h3><p class="muted small">Все записи хранятся локально в браузере на этом устройстве. Удаление данных браузера может стереть дневник.</p><button class="danger-btn" id="exportData">Экспортировать дневник</button><button class="danger-btn" id="clearData">Удалить все записи</button></div>
+        <div class="about"><b>Calorie AI · ранняя веб-версия</b><p>Бесплатный дневник питания. Пищевая ценность ориентировочная.</p></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav">
+      <button class="nav-item selected" data-page="homePage"><span>⌂</span><small>Главная</small></button>
+      <button class="nav-item" data-page="diaryPage"><span>▤</span><small>Дневник</small></button>
+      <button class="nav-item" data-page="statsPage"><span>▥</span><small>Статистика</small></button>
+      <button class="nav-item" data-page="profilePage"><span>◎</span><small>Профиль</small></button>
+    </nav>
+  </div>
+
+  <input type="file" id="photoInput" accept="image/*" capture="environment" hidden>
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal">
+      <div class="modal-top"><div><p class="eyebrow">НОВАЯ ЗАПИСЬ</p><h2 id="modalTitle">Добавить продукт</h2></div><button class="close-btn" id="closeModal">×</button></div>
+      <div id="photoPreviewWrap" hidden><img id="photoPreview" alt="Выбранная еда" class="photo-preview"><p class="notice">Фото загружено. Автоматическое распознавание еды пока не подключено — укажи продукт и порцию вручную. Приложение не будет выдумывать результат AI.</p></div>
+      <form id="foodForm">
+        <label for="foodName">Название продукта / блюда</label><input id="foodName" required placeholder="Например, овсяная каша">
+        <div class="two-col"><div><label for="foodGrams">Вес, г</label><input id="foodGrams" type="number" min="1" value="100" required></div><div><label for="mealType">Приём пищи</label><select id="mealType"><option>Завтрак</option><option>Обед</option><option>Ужин</option><option>Перекус</option></select></div></div>
+        <div class="nutrition-grid"><div><label for="foodKcal">Ккал / 100 г</label><input id="foodKcal" type="number" min="0" step="0.1" required placeholder="150"></div><div><label for="foodP">Белки, г</label><input id="foodP" type="number" min="0" step="0.1" value="0"></div><div><label for="foodF">Жиры, г</label><input id="foodF" type="number" min="0" step="0.1" value="0"></div><div><label for="foodC">Углеводы, г</label><input id="foodC" type="number" min="0" step="0.1" value="0"></div></div>
+        <button class="primary-btn full" type="submit">Добавить в дневник</button>
+      </form>
+      <div class="search-area" id="searchArea" hidden><label for="productSearch">Поиск в Open Food Facts</label><div class="search-row"><input id="productSearch" placeholder="Например, Greek yogurt"><button id="runSearch" class="secondary-btn">Найти</button></div><div id="searchResults"></div><p class="muted tiny">Результаты зависят от наличия данных в открытой базе. Это не платный API.</p></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "Calorie AI — дневник питания",
+  "short_name": "Calorie AI",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4f6fa",
+  "theme_color": "#101827",
+  "description": "Бесплатный дневник питания и калорий",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
